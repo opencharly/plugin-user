@@ -11,3 +11,34 @@
 discover:
     - path: candy
       recursive: true
+
+# ---------------------------------------------------------------------------
+# THE BED for this plugin.
+#
+# A `kind:local` TEMPLATE installs nothing (`candy: []` is required there) and
+# carries no plan — the checks live on the deploy that composes it. The deploy
+# is `disposable: true`, so `charly check run` may create and remove it.
+#
+# The steps are the plugin candy's own acceptance checks — its verb, dispatched
+# by the check engine of the binary under test — so the run measures that
+# binary, never a stale install from PATH.
+# ---------------------------------------------------------------------------
+plugin-user-bed-base:
+  local:
+    description: 'Minimal kind:local template for the plugin-user bed: installs nothing and carries no
+      plan; the checks live on the deploy that composes it.'
+    candy: []
+check-plugin-user-verb:
+  local:
+    from: plugin-user-bed-base
+    host: local
+    disposable: true
+    lifecycle: test
+    plan:
+    - check: the user verb dispatches through the provider registry and probes an account via getent passwd
+      id: user-verb-dispatches
+      user:
+        user: root
+        uid: 0
+      context:
+      - runtime
