@@ -173,3 +173,7 @@ func TestUserVerb_RenderProvisionScript_Linger(t *testing.T) {
 		t.Errorf("an entry declaring no linger gained a loginctl call: %s", plain)
 	}
 }
+
+func (c *fakeCC) InvokeProvider(context.Context, string, string, string, []byte, []byte) ([]byte, error) {
+	return nil, nil
+}
