@@ -13,9 +13,9 @@
 
 ## A question that was not answered is an error
 
-*Enforces: C3 (D-ROLE-5, D-VENUE-5).* **When:** you change how the verb looks at an account. **Do:** call an
-account absent only when `getent` ends with 2, its answer for "not found", and answer every other failure as an
-error. Read lingering from the mark systemd keeps, because `loginctl` fails for an account without a session and
+*Enforces: C3 (D-LAW-5, D-PROTO-7, D-ROLE-5, D-VENUE-5).* **When:** you change how the verb looks at an account. **Do:** call an
+account absent when `getent` ends with 2, its answer for "not found", or with 0 and a line for another account
+name (`getent` reads a number as a uid), and answer every other failure as an error. Read lingering from the mark systemd keeps, because `loginctl` fails for an account without a session and
 in an image that is not running. **Done when:** `TestThePluginSeesTheAccountsOfTheVenue` and
 `TestThePluginAnswersAnErrorWhenNothingWasSeen` pass. *Detail:* `/charly-internals:plugin`.
 

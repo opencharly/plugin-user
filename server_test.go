@@ -65,6 +65,10 @@ func TestThePluginSeesTheAccountsOfTheVenue(t *testing.T) {
 			t.Errorf("the venue was asked for %+v, want one command as daemon in the check's own venue", asked)
 		}
 	}
+	// A check that omits `present` expects the account to exist: the schema's default is true.
+	if seen, failed := plugintest.Check(t.Context(), t, plugin, "user", check{"name": "nobody"}, nil); failed != "" || seen.ExitStatus != 0 || !strings.Contains(seen.Stdout+seen.Stderr, "the user nobody has uid") {
+		t.Errorf("present omitted: observed %+v, error %q", seen, failed)
+	}
 }
 
 func TestEachValueOfAnAccountIsCompared(t *testing.T) {
