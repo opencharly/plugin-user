@@ -1,51 +1,45 @@
 # plugin-user
 
-Unix account provisioning for OpenCharly — the `user:` verb.
-
-The verb is a multi-role state-provision verb: it **checks** an account with
-`getent passwd` through the live check engine and compares uid/gid/home/shell,
-and it **acts** by rendering an idempotent `useradd`. There are no matchers — it
-does a direct field comparison.
-
-It is a host-coupled verb on the SDK kit contract (`CheckVerbProvider` +
-`ProvisionActor`), so it is **compiled-in only**.
+The `user` check verb: whether an account exists where the check runs, and what it is.
 
 ## What it provides
 
-| Capability | Surface |
+- `verb:user` — takes the `name` of an account, and `present`, which is `true` unless the check writes `false`.
+  The check passes when the account exists and everything else it names holds, or, with `present: false`
+  alone, when there is no such account.
+
+| Field | What it is compared with |
 |---|---|
-| `verb:user` | the `user:` typed step — probe an account and render its creation |
+| `uid`, `gid` | the numbers of the account and of its primary group |
+| `group`, `not_group` | groups the account must be in, and groups it must not be in |
+| `home`, `shell` | the home directory and the login shell |
+| `linger` | whether the account's services run without anybody logged in |
 
-## How to use it
+The verb needs a shell, `getent` and `id` where the check runs. It asks the account database that programs there
+use, so an account of a directory service counts too. When it cannot ask, the check ends with an error; it never
+counts as "no such account".
 
-Compose the plugin candy in a box or check bed's `candy:` list:
+## Use it
+
+The verb is built into charly, so a check in a candy or a deployment names only the account:
 
 ```yaml
-- '@github.com/opencharly/plugin-user/candy/plugin-user:<tag>'
+- check: the service has an account without a login
+  user: {name: app, home: /var/lib/app, shell: /usr/sbin/nologin, not_group: [wheel]}
+
+- check: the services of the runner survive its logout
+  user: {name: runner, linger: true}
+
+- check: the account of the installer is gone
+  user: {name: setup, present: false}
 ```
 
-Then author the verb in a plan:
+Full reference: https://opencharly.ai/reference/plugin/github-com-opencharly-plugin-user/plugin-user/
 
-```yaml
-- check: the root account exists with uid 0
-  id: user-root
-  user: {user: root, uid: 0}
-  context: [runtime]
-```
+## OpenCharly
 
-## Layout
+**The hive coding tool for you and your agents.**
 
-- `candy/plugin-user/` — the plugin module: `plugin.go` (the verb +
-  `NewCheckVerb()`/`NewMeta()`), `groups_test.go` (group handling), `schema/user.cue`
-  (the self-contained `#UserInput`), `params/cue_types_gen.go`, `cmd/serve/main.go`.
-- `charly.yml` — the root project manifest (`discover: candy`).
-- `.github/workflows/tag-on-merge.yml` — the CalVer tag at every merge commit.
-
-## Related
-
-- Owning skill: `/charly-internals:plugin` — the plugin/provider model and the
-  multi-role state-provision contract this verb follows. This candy carries no
-  `skill:` entity of its own; the gap is tracked in
-  [opencharly/opencharly#291](https://github.com/opencharly/opencharly/issues/291).
-- `/charly-core:service` — the sibling init-agnostic service-provision verb.
-- [`opencharly/charly`](https://github.com/opencharly/charly) — the charly CLI.
+- Documentation: https://opencharly.ai
+- Development happens in the [opencharly/opencharly](https://github.com/opencharly/opencharly) umbrella: its README is the development setup, its `AGENTS.md` is the rulebook.
+- Issues: file them in this repository, through the org issue form.
