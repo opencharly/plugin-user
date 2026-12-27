@@ -12,6 +12,7 @@ import "github.com/opencharly/spec/schema"
 #UserCheck: {
 	name!: schema.#Text
 	schema.#PresenceFields...
+	present: *true | bool // the one field the rule below names
 	uid?:       schema.#AccountNumber @go(,optional=nillable) // 0 is root
 	gid?:       schema.#AccountNumber @go(,optional=nillable)
 	group?:     schema.#TextSet
@@ -19,4 +20,13 @@ import "github.com/opencharly/spec/schema"
 	home?:      schema.#AbsPath
 	shell?:     schema.#AbsPath
 	linger?:    bool @go(,optional=nillable) // absent: either will do
+	if present == false {
+		uid?:       _|_ // D-PAT-4: an account that must not exist has nothing to compare
+		gid?:       _|_
+		group?:     _|_
+		not_group?: _|_
+		home?:      _|_
+		shell?:     _|_
+		linger?:    _|_
+	}
 }

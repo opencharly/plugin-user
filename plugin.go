@@ -40,9 +40,6 @@ const probe = `getent passwd -- "$name" && id -nGz -- "$name" && if [ -e "/var/l
 const notFound = 2
 
 func observe(ctx context.Context, check *sdk.VerbCheck, in params.UserCheck) (spec.CheckOutput, error) {
-	if !in.Present && (in.Uid != nil || in.Gid != nil || len(in.Group)+len(in.Not_group) > 0 || in.Home != "" || in.Shell != "" || in.Linger != nil) {
-		return spec.CheckOutput{}, callerror.Errorf("invalid", "an account that must not exist has nothing to compare: write present: false alone")
-	}
 	stdout, stderr, exit, err := check.Run(ctx, "name="+shellquote.ShellQuote(string(in.Name))+"; "+probe)
 	if err != nil {
 		return spec.CheckOutput{}, err
