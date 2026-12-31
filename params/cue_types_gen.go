@@ -8,7 +8,7 @@ import (
 
 // #UserCheck — what a check writes under `user`: the account, whether it exists, its numbers, the groups it
 // must and must not be in, its home, its shell, and whether its services run without a session. An account
-// that must not exist has nothing to compare (D-PAT-4): the fields exist only when `present` is true, so
+// that must not exist has nothing to compare (D-USER-2): the fields exist only when `present` is true, so
 // closedness refuses them by name otherwise.
 type UserCheck struct {
 	Present bool `yaml:"present,omitempty" json:"present"`
