@@ -13,7 +13,7 @@
 
 ## A question that was not answered is an error
 
-*Enforces: C3 (D-LAW-5, D-PROTO-7, D-ROLE-5, D-VENUE-5).* **When:** you change how the verb looks at an account. **Do:** call an
+*Enforces: C3 (D-USER-3).* **When:** you change how the verb looks at an account. **Do:** call an
 account absent when `getent` ends with 2, its answer for "not found", or with 0 and a line for another account
 name (`getent` reads a number as a uid), and answer every other failure as an error. Read lingering from the mark systemd keeps, because `loginctl` fails for an account without a session and
 in an image that is not running. **Done when:** `TestThePluginSeesTheAccountsOfTheVenue` and
@@ -21,7 +21,7 @@ in an image that is not running. **Done when:** `TestThePluginSeesTheAccountsOfT
 
 ## The schema is the one source of the input
 
-*Enforces: C4 (D-SCH-3, D-VERB-3, D-VERB-9).* **When:** you change what a check may write under `user`.
+*Enforces: C4 (D-USER-1, D-USER-2).* **When:** you change what a check may write under `user`.
 **Do:** edit `#UserCheck` in `schema/user.cue` and run `go test ./params -update`, which writes
 `params/cue_types_gen.go`. `#UserCheck` describes the value under the word, never the word as a key, and
 none of the check's own fields, such as `run_as`, `timeout` and `retry`: they are `spec`'s, the same for
