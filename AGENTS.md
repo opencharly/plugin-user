@@ -3,7 +3,8 @@
 > The org rulebook is the umbrella [`AGENTS.md`](https://github.com/opencharly/opencharly/blob/main/AGENTS.md)
 > (opencharly/opencharly). It governs this repo. This file adds the rules only this repo has; read
 > the org rulebook first. The D-numbers are rows of the umbrella's
-> [`DESIGN.md`](https://github.com/opencharly/opencharly/blob/main/DESIGN.md).
+> [`DESIGN.md`](https://github.com/opencharly/opencharly/blob/main/DESIGN.md), and the `user` word's of this repository's
+> [`DESIGN.md`](DESIGN.md).
 
 ## C0 for this repo
 
